@@ -11,6 +11,57 @@ Gain more practical experience by using this repository that contains a Python W
 1. Enable your [GitHub Copilot service](https://github.com/github-copilot/signup)
 1. Open [this repository with Codespaces](https://codespaces.new/MicrosoftDocs/mslearn-copilot-codespaces-python)
 
+## 🚀 Getting Started
+
+Follow these steps to run the project locally:
+
+### 1. Clone the repository
+
+```sh
+git clone https://github.com/MicrosoftDocs/mslearn-advanced-copilot.git
+cd mslearn-advanced-copilot
+```
+
+### 2. Build and start the development container (recommended)
+
+If you are using GitHub Codespaces or VS Code Dev Containers, simply open the project in Codespaces or in a Dev Container and it will set up the environment automatically.
+
+### 3. Run locally with Docker
+
+You can also run the project using Docker:
+
+```sh
+docker build -t travel-weather-api .
+docker run -p 8000:8000 travel-weather-api
+```
+
+### 4. Run locally with Python
+
+Make sure you have Python 3.10+ installed.
+
+```sh
+python -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
+uvicorn main:app --reload
+```
+
+### 5. Access the API
+
+Once running, open your browser and go to:
+
+- API docs: [http://localhost:8000/docs](http://localhost:8000/docs)
+- OpenAPI schema: [http://localhost:8000/.well-known/openapi.json](http://localhost:8000/.well-known/openapi.json)
+
+### 6. Run tests
+
+To run the unit tests:
+
+```sh
+python -m unittest discover
+```
+
 ## 💪🏽 Exercise
 The current API is not exposing country/{country} which needs to be implemented to list cities. The route should allow only GET HTTP requests with a JSON response providing information from the historical high and low for that country, city, and given month.
 
